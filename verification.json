@@ -1,0 +1,2682 @@
+{
+  "hypervisor": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "guests": [
+    {
+      "node": "node-1",
+      "virtualization": "kvm",
+      "boot_id": "d2c3b492-819e-4395-9992-9b706a1d7b43"
+    },
+    {
+      "node": "node-2",
+      "virtualization": "kvm",
+      "boot_id": "a1dc075b-cd1e-4175-8690-8abbbb5cdc22"
+    },
+    {
+      "node": "node-3",
+      "virtualization": "kvm",
+      "boot_id": "902b8f3d-8673-47b7-82e3-14acde491d29"
+    }
+  ],
+  "node_2_after_reboot": {
+    "node": "node-2",
+    "virtualization": "kvm",
+    "boot_id": "7ed539f7-2c95-4d71-a541-164f7dc3dcab"
+  },
+  "stopped_worker": {
+    "id": "26ea18fe0a2a",
+    "pid": 2400
+  },
+  "round_robin": [
+    {
+      "replica": "66df60fe3d77",
+      "node": "node-1",
+      "work_ms": 250
+    },
+    {
+      "replica": "4fa64b873af1",
+      "node": "node-2",
+      "work_ms": 250
+    },
+    {
+      "replica": "dfad4962f4a4",
+      "node": "node-3",
+      "work_ms": 250
+    },
+    {
+      "replica": "66df60fe3d77",
+      "node": "node-1",
+      "work_ms": 250
+    },
+    {
+      "replica": "4fa64b873af1",
+      "node": "node-2",
+      "work_ms": 250
+    },
+    {
+      "replica": "dfad4962f4a4",
+      "node": "node-3",
+      "work_ms": 250
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "default",
+      "at": "2026-12-10T15:48:21+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": false
+      },
+      "status": {
+        "target": 2,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": true,
+        "healthy": 2,
+        "inflight": 0,
+        "last_recovery_s": null,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "26ea18fe0a2a",
+                "state": "running",
+                "started_at": 1796917694.5984774,
+                "uptime_s": 7
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "ea718aa9c4fe",
+                "state": "running",
+                "started_at": 1796917693.5128584,
+                "uptime_s": 8
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "offline",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [],
+        "events": [
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "manual_scale_up",
+      "at": "2026-12-10T15:48:24+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": false
+      },
+      "status": {
+        "target": 3,
+        "baseline": 3,
+        "maximum": 6,
+        "automatic": false,
+        "healthy": 3,
+        "inflight": 0,
+        "last_recovery_s": null,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "26ea18fe0a2a",
+                "state": "running",
+                "started_at": 1796917694.5984774,
+                "uptime_s": 10
+              },
+              {
+                "id": "962d6483fe54",
+                "state": "running",
+                "started_at": 1796917703.4054904,
+                "uptime_s": 1
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "ea718aa9c4fe",
+                "state": "running",
+                "started_at": 1796917693.5128584,
+                "uptime_s": 11
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "offline",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [],
+        "events": [
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "manual_scale_down",
+      "at": "2026-12-10T15:48:25+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": false
+      },
+      "status": {
+        "target": 2,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": false,
+        "healthy": 2,
+        "inflight": 0,
+        "last_recovery_s": null,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "26ea18fe0a2a",
+                "state": "running",
+                "started_at": 1796917694.5984774,
+                "uptime_s": 11
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "ea718aa9c4fe",
+                "state": "running",
+                "started_at": 1796917693.5128584,
+                "uptime_s": 12
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "offline",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "worker_replaced",
+      "at": "2026-12-10T15:48:28+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": false
+      },
+      "status": {
+        "target": 2,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": false,
+        "healthy": 2,
+        "inflight": 0,
+        "last_recovery_s": null,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "66df60fe3d77",
+                "state": "running",
+                "started_at": 1796917707.9454587,
+                "uptime_s": 1
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "ea718aa9c4fe",
+                "state": "running",
+                "started_at": 1796917693.5128584,
+                "uptime_s": 16
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "offline",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "26ea18fe0a2a",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917694.5984774,
+            "uptime_s": 12,
+            "reason": "Реплика остановилась (код -9)"
+          },
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 14,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917708.9542134
+          },
+          {
+            "seq": 13,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917707.946863
+          },
+          {
+            "seq": 12,
+            "kind": "stop",
+            "title": "Реплика остановилась (код -9)",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917706.7435067
+          },
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "node_2_powered_off",
+      "at": "2026-12-10T15:48:35+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": false,
+        "node-3": false
+      },
+      "status": {
+        "target": 2,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": false,
+        "healthy": 2,
+        "inflight": 0,
+        "last_recovery_s": 3.4,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "66df60fe3d77",
+                "state": "running",
+                "started_at": 1796917707.9454587,
+                "uptime_s": 8
+              },
+              {
+                "id": "354f2e36f1d4",
+                "state": "running",
+                "started_at": 1796917714.5674593,
+                "uptime_s": 1
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "offline",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "ea718aa9c4fe",
+                "state": "unknown",
+                "started_at": 1796917693.5128584,
+                "uptime_s": 22
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "offline",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "26ea18fe0a2a",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917694.5984774,
+            "uptime_s": 12,
+            "reason": "Реплика остановилась (код -9)"
+          },
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 18,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917715.5767677
+          },
+          {
+            "seq": 17,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917714.5688732
+          },
+          {
+            "seq": 16,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-2",
+            "at": 1796917714.5637343
+          },
+          {
+            "seq": 15,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 3.4 с",
+            "at": 1796917710.1502283
+          },
+          {
+            "seq": 14,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917708.9542134
+          },
+          {
+            "seq": 13,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917707.946863
+          },
+          {
+            "seq": 12,
+            "kind": "stop",
+            "title": "Реплика остановилась (код -9)",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917706.7435067
+          },
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "node_2_returned",
+      "at": "2026-12-10T15:48:47+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": false
+      },
+      "status": {
+        "target": 2,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": false,
+        "healthy": 2,
+        "inflight": 0,
+        "last_recovery_s": 1.2,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "66df60fe3d77",
+                "state": "running",
+                "started_at": 1796917707.9454587,
+                "uptime_s": 20
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "4fa64b873af1",
+                "state": "running",
+                "started_at": 1796917725.5434139,
+                "uptime_s": 3
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "offline",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "354f2e36f1d4",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917714.5674593,
+            "uptime_s": 13,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "ea718aa9c4fe",
+            "node": "node-2",
+            "state": "stopped",
+            "started_at": 1796917693.5128584,
+            "uptime_s": 31,
+            "reason": "Реплика остановилась"
+          },
+          {
+            "id": "26ea18fe0a2a",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917694.5984774,
+            "uptime_s": 12,
+            "reason": "Реплика остановилась (код -9)"
+          },
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 26,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917727.9439192
+          },
+          {
+            "seq": 25,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917726.6121435
+          },
+          {
+            "seq": 24,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 1.2 с",
+            "at": 1796917725.5994525
+          },
+          {
+            "seq": 23,
+            "kind": "node",
+            "title": "Реплики перераспределяются",
+            "detail": "node-1 → node-2",
+            "at": 1796917725.599443
+          },
+          {
+            "seq": 22,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917725.5994382
+          },
+          {
+            "seq": 21,
+            "kind": "stop",
+            "title": "Реплика остановилась",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917724.4068239
+          },
+          {
+            "seq": 20,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917724.4067984
+          },
+          {
+            "seq": 19,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 2.2 с",
+            "at": 1796917716.7735538
+          },
+          {
+            "seq": 18,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917715.5767677
+          },
+          {
+            "seq": 17,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917714.5688732
+          },
+          {
+            "seq": 16,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-2",
+            "at": 1796917714.5637343
+          },
+          {
+            "seq": 15,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 3.4 с",
+            "at": 1796917710.1502283
+          },
+          {
+            "seq": 14,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917708.9542134
+          },
+          {
+            "seq": 13,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917707.946863
+          },
+          {
+            "seq": 12,
+            "kind": "stop",
+            "title": "Реплика остановилась (код -9)",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917706.7435067
+          },
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "node_3_discovered",
+      "at": "2026-12-10T15:48:56+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": true
+      },
+      "status": {
+        "target": 2,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": false,
+        "healthy": 2,
+        "inflight": 0,
+        "last_recovery_s": 1.2,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "66df60fe3d77",
+                "state": "running",
+                "started_at": 1796917707.9454587,
+                "uptime_s": 29
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "4fa64b873af1",
+                "state": "running",
+                "started_at": 1796917725.5434139,
+                "uptime_s": 11
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "online",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "354f2e36f1d4",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917714.5674593,
+            "uptime_s": 13,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "ea718aa9c4fe",
+            "node": "node-2",
+            "state": "stopped",
+            "started_at": 1796917693.5128584,
+            "uptime_s": 31,
+            "reason": "Реплика остановилась"
+          },
+          {
+            "id": "26ea18fe0a2a",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917694.5984774,
+            "uptime_s": 12,
+            "reason": "Реплика остановилась (код -9)"
+          },
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 27,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-3",
+            "at": 1796917734.9669757
+          },
+          {
+            "seq": 26,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917727.9439192
+          },
+          {
+            "seq": 25,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917726.6121435
+          },
+          {
+            "seq": 24,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 1.2 с",
+            "at": 1796917725.5994525
+          },
+          {
+            "seq": 23,
+            "kind": "node",
+            "title": "Реплики перераспределяются",
+            "detail": "node-1 → node-2",
+            "at": 1796917725.599443
+          },
+          {
+            "seq": 22,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917725.5994382
+          },
+          {
+            "seq": 21,
+            "kind": "stop",
+            "title": "Реплика остановилась",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917724.4068239
+          },
+          {
+            "seq": 20,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917724.4067984
+          },
+          {
+            "seq": 19,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 2.2 с",
+            "at": 1796917716.7735538
+          },
+          {
+            "seq": 18,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917715.5767677
+          },
+          {
+            "seq": 17,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917714.5688732
+          },
+          {
+            "seq": 16,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-2",
+            "at": 1796917714.5637343
+          },
+          {
+            "seq": 15,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 3.4 с",
+            "at": 1796917710.1502283
+          },
+          {
+            "seq": 14,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917708.9542134
+          },
+          {
+            "seq": 13,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917707.946863
+          },
+          {
+            "seq": 12,
+            "kind": "stop",
+            "title": "Реплика остановилась (код -9)",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917706.7435067
+          },
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "node_3_received_replica",
+      "at": "2026-12-10T15:48:57+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": true
+      },
+      "status": {
+        "target": 3,
+        "baseline": 3,
+        "maximum": 6,
+        "automatic": false,
+        "healthy": 3,
+        "inflight": 0,
+        "last_recovery_s": 1.2,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "66df60fe3d77",
+                "state": "running",
+                "started_at": 1796917707.9454587,
+                "uptime_s": 30
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "4fa64b873af1",
+                "state": "running",
+                "started_at": 1796917725.5434139,
+                "uptime_s": 13
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "dfad4962f4a4",
+                "state": "running",
+                "started_at": 1796917736.16129,
+                "uptime_s": 2
+              }
+            ]
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "354f2e36f1d4",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917714.5674593,
+            "uptime_s": 13,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "ea718aa9c4fe",
+            "node": "node-2",
+            "state": "stopped",
+            "started_at": 1796917693.5128584,
+            "uptime_s": 31,
+            "reason": "Реплика остановилась"
+          },
+          {
+            "id": "26ea18fe0a2a",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917694.5984774,
+            "uptime_s": 12,
+            "reason": "Реплика остановилась (код -9)"
+          },
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 30,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917738.0076103
+          },
+          {
+            "seq": 29,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917736.9937344
+          },
+          {
+            "seq": 28,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917736.7594166
+          },
+          {
+            "seq": 27,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-3",
+            "at": 1796917734.9669757
+          },
+          {
+            "seq": 26,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917727.9439192
+          },
+          {
+            "seq": 25,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917726.6121435
+          },
+          {
+            "seq": 24,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 1.2 с",
+            "at": 1796917725.5994525
+          },
+          {
+            "seq": 23,
+            "kind": "node",
+            "title": "Реплики перераспределяются",
+            "detail": "node-1 → node-2",
+            "at": 1796917725.599443
+          },
+          {
+            "seq": 22,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917725.5994382
+          },
+          {
+            "seq": 21,
+            "kind": "stop",
+            "title": "Реплика остановилась",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917724.4068239
+          },
+          {
+            "seq": 20,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917724.4067984
+          },
+          {
+            "seq": 19,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 2.2 с",
+            "at": 1796917716.7735538
+          },
+          {
+            "seq": 18,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917715.5767677
+          },
+          {
+            "seq": 17,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917714.5688732
+          },
+          {
+            "seq": 16,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-2",
+            "at": 1796917714.5637343
+          },
+          {
+            "seq": 15,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 3.4 с",
+            "at": 1796917710.1502283
+          },
+          {
+            "seq": 14,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917708.9542134
+          },
+          {
+            "seq": 13,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917707.946863
+          },
+          {
+            "seq": 12,
+            "kind": "stop",
+            "title": "Реплика остановилась (код -9)",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917706.7435067
+          },
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "before_load",
+      "at": "2026-12-10T15:48:59+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": true
+      },
+      "status": {
+        "target": 2,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": true,
+        "healthy": 2,
+        "inflight": 0,
+        "last_recovery_s": 1.2,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "66df60fe3d77",
+                "state": "running",
+                "started_at": 1796917707.9454587,
+                "uptime_s": 32
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "4fa64b873af1",
+                "state": "running",
+                "started_at": 1796917725.5434139,
+                "uptime_s": 15
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "online",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "dfad4962f4a4",
+            "node": "node-3",
+            "state": "stopped",
+            "started_at": 1796917736.16129,
+            "uptime_s": 4,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "354f2e36f1d4",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917714.5674593,
+            "uptime_s": 13,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "ea718aa9c4fe",
+            "node": "node-2",
+            "state": "stopped",
+            "started_at": 1796917693.5128584,
+            "uptime_s": 31,
+            "reason": "Реплика остановилась"
+          },
+          {
+            "id": "26ea18fe0a2a",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917694.5984774,
+            "uptime_s": 12,
+            "reason": "Реплика остановилась (код -9)"
+          },
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 32,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917740.2231028
+          },
+          {
+            "seq": 31,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917739.5873363
+          },
+          {
+            "seq": 30,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917738.0076103
+          },
+          {
+            "seq": 29,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917736.9937344
+          },
+          {
+            "seq": 28,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917736.7594166
+          },
+          {
+            "seq": 27,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-3",
+            "at": 1796917734.9669757
+          },
+          {
+            "seq": 26,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917727.9439192
+          },
+          {
+            "seq": 25,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917726.6121435
+          },
+          {
+            "seq": 24,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 1.2 с",
+            "at": 1796917725.5994525
+          },
+          {
+            "seq": 23,
+            "kind": "node",
+            "title": "Реплики перераспределяются",
+            "detail": "node-1 → node-2",
+            "at": 1796917725.599443
+          },
+          {
+            "seq": 22,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917725.5994382
+          },
+          {
+            "seq": 21,
+            "kind": "stop",
+            "title": "Реплика остановилась",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917724.4068239
+          },
+          {
+            "seq": 20,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917724.4067984
+          },
+          {
+            "seq": 19,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 2.2 с",
+            "at": 1796917716.7735538
+          },
+          {
+            "seq": 18,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917715.5767677
+          },
+          {
+            "seq": 17,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917714.5688732
+          },
+          {
+            "seq": 16,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-2",
+            "at": 1796917714.5637343
+          },
+          {
+            "seq": 15,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 3.4 с",
+            "at": 1796917710.1502283
+          },
+          {
+            "seq": 14,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917708.9542134
+          },
+          {
+            "seq": 13,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917707.946863
+          },
+          {
+            "seq": 12,
+            "kind": "stop",
+            "title": "Реплика остановилась (код -9)",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917706.7435067
+          },
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "automatic_scale_up",
+      "at": "2026-12-10T15:49:06+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": true
+      },
+      "status": {
+        "target": 3,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": true,
+        "healthy": 3,
+        "inflight": 18,
+        "last_recovery_s": 1.2,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "66df60fe3d77",
+                "state": "running",
+                "started_at": 1796917707.9454587,
+                "uptime_s": 38
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "4fa64b873af1",
+                "state": "running",
+                "started_at": 1796917725.5434139,
+                "uptime_s": 21
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "7d8832ceb9b3",
+                "state": "running",
+                "started_at": 1796917744.5682278,
+                "uptime_s": 2
+              }
+            ]
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "dfad4962f4a4",
+            "node": "node-3",
+            "state": "stopped",
+            "started_at": 1796917736.16129,
+            "uptime_s": 4,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "354f2e36f1d4",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917714.5674593,
+            "uptime_s": 13,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "ea718aa9c4fe",
+            "node": "node-2",
+            "state": "stopped",
+            "started_at": 1796917693.5128584,
+            "uptime_s": 31,
+            "reason": "Реплика остановилась"
+          },
+          {
+            "id": "26ea18fe0a2a",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917694.5984774,
+            "uptime_s": 12,
+            "reason": "Реплика остановилась (код -9)"
+          },
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 35,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-3 · 7d8832ceb9b3",
+            "at": 1796917746.3439221
+          },
+          {
+            "seq": 34,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-3 · 7d8832ceb9b3",
+            "at": 1796917745.3308992
+          },
+          {
+            "seq": 33,
+            "kind": "target",
+            "title": "Автомасштабирование по нагрузке",
+            "detail": "2 → 3",
+            "at": 1796917745.3268163
+          },
+          {
+            "seq": 32,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917740.2231028
+          },
+          {
+            "seq": 31,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917739.5873363
+          },
+          {
+            "seq": 30,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917738.0076103
+          },
+          {
+            "seq": 29,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917736.9937344
+          },
+          {
+            "seq": 28,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917736.7594166
+          },
+          {
+            "seq": 27,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-3",
+            "at": 1796917734.9669757
+          },
+          {
+            "seq": 26,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917727.9439192
+          },
+          {
+            "seq": 25,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917726.6121435
+          },
+          {
+            "seq": 24,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 1.2 с",
+            "at": 1796917725.5994525
+          },
+          {
+            "seq": 23,
+            "kind": "node",
+            "title": "Реплики перераспределяются",
+            "detail": "node-1 → node-2",
+            "at": 1796917725.599443
+          },
+          {
+            "seq": 22,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917725.5994382
+          },
+          {
+            "seq": 21,
+            "kind": "stop",
+            "title": "Реплика остановилась",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917724.4068239
+          },
+          {
+            "seq": 20,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917724.4067984
+          },
+          {
+            "seq": 19,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 2.2 с",
+            "at": 1796917716.7735538
+          },
+          {
+            "seq": 18,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917715.5767677
+          },
+          {
+            "seq": 17,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917714.5688732
+          },
+          {
+            "seq": 16,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-2",
+            "at": 1796917714.5637343
+          },
+          {
+            "seq": 15,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 3.4 с",
+            "at": 1796917710.1502283
+          },
+          {
+            "seq": 14,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917708.9542134
+          },
+          {
+            "seq": 13,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917707.946863
+          },
+          {
+            "seq": 12,
+            "kind": "stop",
+            "title": "Реплика остановилась (код -9)",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917706.7435067
+          },
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "automatic_scale_down",
+      "at": "2026-12-10T15:49:22+00:00",
+      "vm_power": {
+        "node-1": true,
+        "node-2": true,
+        "node-3": true
+      },
+      "status": {
+        "target": 2,
+        "baseline": 2,
+        "maximum": 6,
+        "automatic": true,
+        "healthy": 2,
+        "inflight": 0,
+        "last_recovery_s": 1.2,
+        "nodes": [
+          {
+            "name": "node-1",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "66df60fe3d77",
+                "state": "running",
+                "started_at": 1796917707.9454587,
+                "uptime_s": 55
+              }
+            ]
+          },
+          {
+            "name": "node-2",
+            "state": "online",
+            "capacity": 4,
+            "replicas": [
+              {
+                "id": "4fa64b873af1",
+                "state": "running",
+                "started_at": 1796917725.5434139,
+                "uptime_s": 37
+              }
+            ]
+          },
+          {
+            "name": "node-3",
+            "state": "online",
+            "capacity": 4,
+            "replicas": []
+          }
+        ],
+        "recent_stopped": [
+          {
+            "id": "7d8832ceb9b3",
+            "node": "node-3",
+            "state": "stopped",
+            "started_at": 1796917744.5682278,
+            "uptime_s": 18,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "dfad4962f4a4",
+            "node": "node-3",
+            "state": "stopped",
+            "started_at": 1796917736.16129,
+            "uptime_s": 4,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "354f2e36f1d4",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917714.5674593,
+            "uptime_s": 13,
+            "reason": "Остановлена лишняя реплика"
+          },
+          {
+            "id": "ea718aa9c4fe",
+            "node": "node-2",
+            "state": "stopped",
+            "started_at": 1796917693.5128584,
+            "uptime_s": 31,
+            "reason": "Реплика остановилась"
+          },
+          {
+            "id": "26ea18fe0a2a",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917694.5984774,
+            "uptime_s": 12,
+            "reason": "Реплика остановилась (код -9)"
+          },
+          {
+            "id": "962d6483fe54",
+            "node": "node-1",
+            "state": "stopped",
+            "started_at": 1796917703.4054904,
+            "uptime_s": 2,
+            "reason": "Остановлена лишняя реплика"
+          }
+        ],
+        "events": [
+          {
+            "seq": 37,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-3 · 7d8832ceb9b3",
+            "at": 1796917762.6701765
+          },
+          {
+            "seq": 36,
+            "kind": "target",
+            "title": "Нагрузка снизилась",
+            "detail": "3 → 2",
+            "at": 1796917762.5043705
+          },
+          {
+            "seq": 35,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-3 · 7d8832ceb9b3",
+            "at": 1796917746.3439221
+          },
+          {
+            "seq": 34,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-3 · 7d8832ceb9b3",
+            "at": 1796917745.3308992
+          },
+          {
+            "seq": 33,
+            "kind": "target",
+            "title": "Автомасштабирование по нагрузке",
+            "detail": "2 → 3",
+            "at": 1796917745.3268163
+          },
+          {
+            "seq": 32,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917740.2231028
+          },
+          {
+            "seq": 31,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917739.5873363
+          },
+          {
+            "seq": 30,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917738.0076103
+          },
+          {
+            "seq": 29,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-3 · dfad4962f4a4",
+            "at": 1796917736.9937344
+          },
+          {
+            "seq": 28,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917736.7594166
+          },
+          {
+            "seq": 27,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-3",
+            "at": 1796917734.9669757
+          },
+          {
+            "seq": 26,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917727.9439192
+          },
+          {
+            "seq": 25,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917726.6121435
+          },
+          {
+            "seq": 24,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 1.2 с",
+            "at": 1796917725.5994525
+          },
+          {
+            "seq": 23,
+            "kind": "node",
+            "title": "Реплики перераспределяются",
+            "detail": "node-1 → node-2",
+            "at": 1796917725.599443
+          },
+          {
+            "seq": 22,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-2 · 4fa64b873af1",
+            "at": 1796917725.5994382
+          },
+          {
+            "seq": 21,
+            "kind": "stop",
+            "title": "Реплика остановилась",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917724.4068239
+          },
+          {
+            "seq": 20,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917724.4067984
+          },
+          {
+            "seq": 19,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 2.2 с",
+            "at": 1796917716.7735538
+          },
+          {
+            "seq": 18,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917715.5767677
+          },
+          {
+            "seq": 17,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 354f2e36f1d4",
+            "at": 1796917714.5688732
+          },
+          {
+            "seq": 16,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-2",
+            "at": 1796917714.5637343
+          },
+          {
+            "seq": 15,
+            "kind": "node",
+            "title": "Количество реплик восстановлено",
+            "detail": "2 · 3.4 с",
+            "at": 1796917710.1502283
+          },
+          {
+            "seq": 14,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917708.9542134
+          },
+          {
+            "seq": 13,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 66df60fe3d77",
+            "at": 1796917707.946863
+          },
+          {
+            "seq": 12,
+            "kind": "stop",
+            "title": "Реплика остановилась (код -9)",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917706.7435067
+          },
+          {
+            "seq": 11,
+            "kind": "stop",
+            "title": "Остановлена лишняя реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917705.7388446
+          },
+          {
+            "seq": 10,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "3 → 2",
+            "at": 1796917704.421373
+          },
+          {
+            "seq": 9,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917704.4171765
+          },
+          {
+            "seq": 8,
+            "kind": "replica",
+            "title": "Запущена реплика",
+            "detail": "node-1 · 962d6483fe54",
+            "at": 1796917703.4069755
+          },
+          {
+            "seq": 7,
+            "kind": "target",
+            "title": "Количество изменено оператором",
+            "detail": "2 → 3",
+            "at": 1796917701.386559
+          },
+          {
+            "seq": 6,
+            "kind": "stop",
+            "title": "Узел недоступен",
+            "detail": "node-3",
+            "at": 1796917701.1984203
+          },
+          {
+            "seq": 5,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-2 · ea718aa9c4fe",
+            "at": 1796917697.7998555
+          },
+          {
+            "seq": 4,
+            "kind": "replica",
+            "title": "Реплика готова",
+            "detail": "node-1 · 26ea18fe0a2a",
+            "at": 1796917697.7989523
+          },
+          {
+            "seq": 3,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-2",
+            "at": 1796917697.7965176
+          },
+          {
+            "seq": 2,
+            "kind": "node",
+            "title": "Агент на связи",
+            "detail": "node-1",
+            "at": 1796917697.7952628
+          },
+          {
+            "seq": 1,
+            "kind": "target",
+            "title": "Задано начальное количество",
+            "detail": "2",
+            "at": 1796917697.7829914
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -17,7 +17,7 @@
           - groups['workers'] | length in [2, 3]
           - private_ip is defined
           - private_ip is match('^(10[.]|172[.](1[6-9]|2[0-9]|3[01])[.]|192[.]168[.])')
-          - private_ip in ansible_all_ipv4_addresses
+          - private_ip in ansible_facts.all_ipv4_addresses
           - internal_token is match('^[a-zA-Z0-9_-]{24,}$')
           - operator_token is match('^[a-zA-Z0-9_-]{24,}$')
           - internal_token != operator_token

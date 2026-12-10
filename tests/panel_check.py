@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -9,7 +10,7 @@ with sync_playwright() as playwright:
     page = browser.new_page(viewport={"width": 1240, "height": 900})
     failures = []
     page.on("pageerror", lambda error: failures.append(str(error)))
-    page.goto("http://127.0.0.1:18100", wait_until="networkidle")
+    page.goto(os.environ.get("CLUSTER_PANEL_URL", "http://127.0.0.1:18100"), wait_until="networkidle")
     page.get_by_text("На связи ·", exact=False).wait_for()
     page.get_by_role("button", name="Отправить запросы").click()
     page.get_by_text("запросов 6", exact=False).wait_for()
