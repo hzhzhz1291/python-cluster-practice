@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель кластера</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/panel.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <h1>Панель кластера</h1>
+        <p id="connection" role="status">Подключение к контроллеру…</p>
+      </div>
+      <a href="/status">JSON состояния ↗</a>
+    </header>
+
+    <section class="summary" aria-label="Состояние кластера">
+      <div><span>Готовые реплики</span><strong id="replicas">—</strong></div>
+      <div><span>Узлы на связи</span><strong id="hosts">—</strong></div>
+      <div><span>Активные запросы</span><strong id="inflight">—</strong></div>
+      <div><span>Последнее восстановление</span><strong id="recovery">—</strong></div>
+    </section>
+
+    <div class="layout">
+      <div class="main-column">
+        <section class="box">
+          <div class="section-title"><h2>Рабочие узлы</h2><span id="mode"></span></div>
+          <div class="hosts" id="nodes"></div>
+        </section>
+
+        <section class="box">
+          <div class="section-title"><h2>Проверка маршрутизации</h2>
+            <button type="button" id="probe">Отправить запросы</button>
+          </div>
+          <p id="route-summary" role="status">Отправим 6 запросов через контроллер.</p>
+          <ol id="route" class="route"></ol>
+        </section>
+
+        <details class="box operator">
+          <summary>Управление репликами</summary>
+          <form id="scale">
+            <label>Минимум реплик<input type="number" min="1" max="32" required id="target"></label>
+            <label>Токен оператора<input type="password" id="token" autocomplete="off" required></label>
+            <label class="toggle"><input type="checkbox" id="automatic" checked>Автомасштабирование</label>
+            <button type="submit">Применить</button>
+            <p id="scale-result" role="status"></p>
+          </form>
+        </details>
+      </div>
+
+      <section class="box events">
+        <h2>Лента событий</h2>
+        <ol id="events"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

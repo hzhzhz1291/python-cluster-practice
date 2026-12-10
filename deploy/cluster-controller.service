@@ -1,0 +1,21 @@
+[Unit]
+Description=Cluster controller
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=cluster
+Group=cluster
+WorkingDirectory=/opt/cluster-practice
+EnvironmentFile=/etc/cluster-practice/controller.env
+ExecStart=/opt/cluster-practice/venv/bin/python -m uvicorn cluster.controller:from_env --factory --host 127.0.0.1 --port 8100 --no-access-log
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

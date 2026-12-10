@@ -1,0 +1,181 @@
+---
+- name: Установить учебный кластер
+  hosts: workers
+  become: true
+  vars:
+    app_dir: /opt/cluster-practice
+    config_dir: /etc/cluster-practice
+    internal_token: "{{ lookup('ansible.builtin.env', 'CLUSTER_INTERNAL_TOKEN') }}"
+    operator_token: "{{ lookup('ansible.builtin.env', 'CLUSTER_OPERATOR_TOKEN') }}"
+
+  pre_tasks:
+    - name: Проверить параметры кластера
+      ansible.builtin.assert:
+        that:
+          - groups['controller'] | length == 1
+          - groups['controller'][0] in groups['workers']
+          - groups['workers'] | length in [2, 3]
+          - private_ip is defined
+          - private_ip is match('^(10[.]|172[.](1[6-9]|2[0-9]|3[01])[.]|192[.]168[.])')
+          - private_ip in ansible_all_ipv4_addresses
+          - internal_token is match('^[a-zA-Z0-9_-]{24,}$')
+          - operator_token is match('^[a-zA-Z0-9_-]{24,}$')
+          - internal_token != operator_token
+      no_log: true
+
+  tasks:
+    - name: Установить Python и поддержку venv
+      ansible.builtin.apt:
+        name: [python3, python3-venv]
+        update_cache: true
+        cache_valid_time: 3600
+        state: present
+
+    - name: Создать пользователя кластера
+      ansible.builtin.user:
+        name: cluster
+        system: true
+        create_home: false
+        shell: /usr/sbin/nologin
+
+    - name: Создать каталоги кластера
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: root
+        group: cluster
+        mode: "0750"
+      loop: ["{{ app_dir }}", "{{ config_dir }}"]
+
+    - name: Скопировать приложение
+      ansible.builtin.copy:
+        src: "../cluster"
+        dest: "{{ app_dir }}/"
+        owner: root
+        group: cluster
+        mode: "0640"
+        directory_mode: "0750"
+      notify:
+        - Restart agent
+        - Restart controller
+
+    - name: Скопировать зависимости
+      ansible.builtin.copy:
+        src: ../requirements.txt
+        dest: "{{ app_dir }}/requirements.txt"
+        mode: "0644"
+
+    - name: Установить зависимости в отдельное окружение
+      ansible.builtin.pip:
+        requirements: "{{ app_dir }}/requirements.txt"
+        virtualenv: "{{ app_dir }}/venv"
+        virtualenv_command: python3 -m venv
+      notify:
+        - Restart agent
+        - Restart controller
+
+    - name: Задать параметры агента
+      ansible.builtin.copy:
+        content: |
+          CLUSTER_INTERNAL_TOKEN={{ internal_token }}
+          CLUSTER_NODE={{ inventory_hostname }}
+          CLUSTER_NODE_IP={{ private_ip }}
+          CLUSTER_CAPACITY=4
+        dest: "{{ config_dir }}/agent.env"
+        owner: root
+        mode: "0600"
+      no_log: true
+      notify: Restart agent
+
+    - name: Установить systemd unit агента
+      ansible.builtin.copy:
+        src: cluster-agent.service
+        dest: /etc/systemd/system/cluster-agent.service
+        mode: "0644"
+      notify: Restart agent
+
+    - name: Включить агент
+      ansible.builtin.systemd_service:
+        name: cluster-agent
+        daemon_reload: true
+        enabled: true
+        state: started
+
+    - name: Настроить контроллер
+      when: inventory_hostname in groups['controller']
+      block:
+        - name: Записать список узлов и параметры реплик
+          ansible.builtin.template:
+            src: cluster.json.j2
+            dest: "{{ config_dir }}/cluster.json"
+            owner: root
+            group: cluster
+            mode: "0640"
+          notify: Restart controller
+
+        - name: Задать параметры контроллера
+          ansible.builtin.copy:
+            content: |
+              CLUSTER_SETTINGS={{ config_dir }}/cluster.json
+              CLUSTER_INTERNAL_TOKEN={{ internal_token }}
+              CLUSTER_OPERATOR_TOKEN={{ operator_token }}
+            dest: "{{ config_dir }}/controller.env"
+            owner: root
+            mode: "0600"
+          no_log: true
+          notify: Restart controller
+
+        - name: Установить systemd unit контроллера
+          ansible.builtin.copy:
+            src: cluster-controller.service
+            dest: /etc/systemd/system/cluster-controller.service
+            mode: "0644"
+          notify: Restart controller
+
+        - name: Включить контроллер
+          ansible.builtin.systemd_service:
+            name: cluster-controller
+            daemon_reload: true
+            enabled: true
+            state: started
+
+    - name: Включить HTTPS на контроллере
+      when: inventory_hostname in groups['controller'] and (cluster_domain | default('') | length > 0)
+      block:
+        - name: Установить Caddy
+          ansible.builtin.apt:
+            name: caddy
+            state: present
+
+        - name: Настроить внешний адрес панели
+          ansible.builtin.template:
+            src: Caddyfile.j2
+            dest: /etc/caddy/Caddyfile
+            mode: "0644"
+            validate: "caddy validate --config %s --adapter caddyfile"
+          notify: Reload Caddy
+
+        - name: Включить Caddy
+          ansible.builtin.systemd_service:
+            name: caddy
+            enabled: true
+            state: started
+
+  handlers:
+    - name: Restart agent
+      ansible.builtin.systemd_service:
+        name: cluster-agent
+        daemon_reload: true
+        state: restarted
+
+    - name: Restart controller
+      when: inventory_hostname in groups['controller']
+      ansible.builtin.systemd_service:
+        name: cluster-controller
+        daemon_reload: true
+        state: restarted
+
+    - name: Reload Caddy
+      ansible.builtin.systemd_service:
+        name: caddy
+        state: reloaded

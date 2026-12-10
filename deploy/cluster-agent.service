@@ -1,0 +1,22 @@
+[Unit]
+Description=Cluster replica agent
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=cluster
+Group=cluster
+WorkingDirectory=/opt/cluster-practice
+EnvironmentFile=/etc/cluster-practice/agent.env
+ExecStart=/opt/cluster-practice/venv/bin/python -m uvicorn cluster.agent:from_env --factory --host ${CLUSTER_NODE_IP} --port 8200 --no-access-log
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

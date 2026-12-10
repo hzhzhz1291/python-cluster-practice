@@ -1,0 +1,10 @@
+{
+  "baseline": 2,
+  "maximum": 6,
+  "launch": {"work_ms": 250},
+  "nodes": [
+{% for host in groups['workers'] %}
+    {"name": {{ host | to_json }}, "address": {{ hostvars[host].private_ip | to_json }}, "capacity": 4}{{ "," if not loop.last else "" }}
+{% endfor %}
+  ]
+}
